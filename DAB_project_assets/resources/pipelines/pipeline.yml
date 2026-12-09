@@ -1,0 +1,13 @@
+resources:
+  pipelines:
+    pipeline_dlt_flights:
+      name: DLT_Flights
+      libraries:
+        - glob:
+            include: ../../src/pipeline/DLT_Flights/transformations/**
+      schema: gold
+      photon: true
+      channel: CURRENT
+      catalog: databricksflight
+      serverless: true
+      root_path: ../../src/pipeline/DLT_Flights
